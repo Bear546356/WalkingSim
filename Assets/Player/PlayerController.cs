@@ -52,24 +52,21 @@ public class PlayerController : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
 
-        if (Input.GetButtonDown("Sprint"))
+        if (Input.GetButton("Sprint"))
         {
-            isSprinting = true;
+            if (currentSpeed <= sprintSpeed)
+            {
+                currentSpeed += 0.05f;
+            }
+       
         }
         else
         {
-            isSprinting = false;
+            if (currentSpeed > walkSpeed)
+            {
+                currentSpeed -= 0.1f;
+            }
         }
-
-        // Handle Sprint
-        if (isSprinting == true)
-        {
-            currentSpeed = sprintSpeed;
-        }
-        if (isSprinting == false)
-        {
-            currentSpeed = walkSpeed;
-        }   
 
         // Apply gravity over time
         velocity.y += gravity * Time.deltaTime;

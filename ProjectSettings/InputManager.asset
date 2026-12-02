@@ -77,7 +77,7 @@ InputManager:
     positiveButton: left shift
     altNegativeButton: 
     altPositiveButton: mouse 2
-    gravity: 1
+    gravity: 1000
     dead: 0.001
     sensitivity: 1
     snap: 0
